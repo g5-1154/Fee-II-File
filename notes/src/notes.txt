@@ -1,0 +1,237 @@
+NOTES App
+A Notes App is a web-based application that allows users to:
+- Create new notes.
+- View previously created notes.
+- Edit existing notes.
+- Delete unwanted notes.
+- Organise and manage information.
+The application is developed using React JSX, which allows us to create reusable UI components
+
+which files are there in notes app
+what is the need of those files
+Let's understand each file individually, including what is generally written inside it.
+A. Main project files
+1. index.html
+Purpose: It provides the basic HTML structure of the application.
+
+It contains the root element where React renders the entire application.
+
+Example:
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes App</title>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
+
+
+What does it do?
+- Defines the webpage.
+- Sets the title of the application.
+- Creates a root div.
+- Loads the React entry point.
+Think of it as the foundation of your website.
+2. package.json
+Purpose: Stores information about the project and its dependencies.
+
+Example:
+{
+  "name": "notes-app",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
+
+
+It contains:
+- Project name.
+- Project version.
+- Dependencies such as React.
+- Development scripts.
+- Build commands.
+Why is it needed?
+
+It tells Node.js and npm which packages are required to run the application.
+3. package-lock.json
+Purpose: Maintains the exact versions of installed dependencies.
+
+It ensures that the project installs consistent package versions across different computers.
+
+For example, if you share your project with your faculty, this file helps ensure that the same dependency versions are installed.
+4. vite.config.js
+Purpose: Contains configuration settings for Vite.
+
+Vite is the development tool used to run and build the React application.
+
+Example:
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+})
+
+
+It configures Vite to work with React and JSX.
+B. Files inside the src folder
+This is the most important folder because it contains the main application code.
+5. main.jsx
+Purpose: It is the entry point of the React application.
+
+Example:
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+ReactDOM.createRoot(
+  document.getElementById('root')
+).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+)
+
+
+What happens here?
+1. React is imported.
+2. ReactDOM is imported to render the application.
+3. App.jsx is imported.
+4. CSS is imported.
+5. The App component is rendered inside the root element of index.html.
+Important viva question:
+
+Q. What is the role of main.jsx?
+
+Answer: Main.jsx is the entry point of a React application. It connects the main App component with the root HTML element and renders the application in the browser.
+6. App.jsx
+Most important file
+Purpose: It contains the main logic and structure of the Notes App.
+
+Example:
+import { useState } from 'react'
+
+function App() {
+
+  const [notes, setNotes] = useState([])
+
+  const addNote = (title, content) => {
+    const newNote = {
+      id: Date.now(),
+      title,
+      content
+    }
+
+    setNotes([...notes, newNote])
+  }
+
+  const deleteNote = (id) => {
+    setNotes(
+      notes.filter(note => note.id !== id)
+    )
+  }
+
+  return (
+    <div>
+      <h1>My Notes</h1>
+
+      <button onClick={() =>
+        addNote("My Note", "Sample Content")
+      }>
+        Add Note
+      </button>
+
+      {notes.map(note => (
+        <div key={note.id}>
+          <h3>{note.title}</h3>
+          <p>{note.content}</p>
+
+          <button onClick={() =>
+            deleteNote(note.id)
+          }>
+            Delete
+          </button>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export default App
+
+
+It generally contains:
+- Main application component.
+- State management using useState.
+- Functions to add, edit and delete notes.
+- Event handling.
+- Rendering of other components.
+In simple words: App.jsx controls how the application works.
+7. App.css
+Purpose: Contains CSS specifically for the main App component.
+
+It controls the appearance of elements such as:
+- Main application container.
+- Header.
+- Buttons.
+- Note layout.
+- Background.
+- Spacing and alignment.
+Example:
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+}
+
+button {
+    padding: 10px;
+    cursor: pointer;
+}
+
+
+8. index.css
+Purpose: Contains global styling that applies throughout the application.
+
+Example:
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+button {
+    border: none;
+}
+
+
+Difference between App.css and index.css:
+App.css	index.css
+Component-specific styling	Global styling
+Styles application components	Styles the overall webpage
+Controls individual layouts	Controls default page appearance
+describe what is written there in each file
+describe flow of the system
+
+
+
+main.jsx is the main file that loads in react website
+It is the starting point of your React application. It connects your React application to the HTML page.
+
+app.jsx is the main container that brings all components together. It controls the overall structure and layout of your application.
